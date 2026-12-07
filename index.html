@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>連絡掲示板</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+  </head>
+  <body>
+    <header class="header">
+      <h1 class="header__title">連絡掲示板</h1>
+      <p class="header__subtitle">チーム向けのシンプルな連絡用チャット</p>
+    </header>
+
+    <main class="board">
+      <!-- メッセージ一覧 -->
+      <section class="board__messages" aria-label="メッセージ一覧">
+        <div id="loading" class="board__status">読み込み中…</div>
+        <ul id="message-list" class="message-list"></ul>
+      </section>
+
+      <!-- 送信フォーム -->
+      <section class="board__form" aria-label="メッセージ送信">
+        <form id="post-form" class="post-form">
+          <div class="post-form__row">
+            <label class="post-form__label" for="name-input">ニックネーム</label>
+            <input
+              id="name-input"
+              class="post-form__input"
+              type="text"
+              name="nickname"
+              placeholder="例: ゆうき"
+              maxlength="30"
+              required
+            />
+          </div>
+          <div class="post-form__row">
+            <label class="post-form__label" for="message-input">メッセージ</label>
+            <textarea
+              id="message-input"
+              class="post-form__textarea"
+              name="message"
+              placeholder="連絡内容を入力してください"
+              maxlength="500"
+              rows="3"
+              required
+            ></textarea>
+          </div>
+          <button id="submit-button" class="post-form__submit" type="submit">
+            送信する
+          </button>
+          <p id="form-status" class="post-form__status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
